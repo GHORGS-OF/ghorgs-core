@@ -1,0 +1,27 @@
+# Example configuration for GHORGS
+# Copy this file to config/orgs.yaml and customize for your organizations
+
+organizations:
+  # Example organization configuration
+  - name: "my-github-org"
+    provider: "github_rest"
+    # Use environment variable for token (recommended)
+    token_env: "GITHUB_TOKEN_MY_ORG"
+    # Or use direct token (not recommended for security)
+    # token: "ghp_yourTokenHere"
+    url: "https://api.github.com"
+    storage: "sqlite"
+    storage_path: "data/my-github-org.db"
+
+  # You can configure multiple organizations
+  # - name: "another-org"
+  #   provider: "github_rest"
+  #   token_env: "GITHUB_TOKEN_ANOTHER_ORG"
+  #   url: "https://api.github.com"
+  #   storage: "sqlite"
+  #   storage_path: "data/another-org.db"
+
+# Server configuration
+server_host: "0.0.0.0"
+server_port: 8000
+debug: false
