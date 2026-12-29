@@ -67,7 +67,7 @@ poetry --version
 
 ```bash
 # 1. Navigate to package
-cd /home/victorb/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/packages/ghorgs-core/
+cd /home/<you>/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/packages/ghorgs-core/
 
 # 2. Use Python 3.11+ with Poetry
 poetry env use python3.11

@@ -218,7 +218,7 @@ poetry install
 ## Files Delivered
 
 ### Location
-`/home/victorb/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/packages/ghorgs-core/`
+`/home/<you>/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/packages/ghorgs-core/`
 
 ### Inventory
 
