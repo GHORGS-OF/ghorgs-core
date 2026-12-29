@@ -3,7 +3,7 @@
 **Date:** 2026-02-10  
 **Package:** ghorgs-core v0.1.0  
 **QA Engineer:** 0.0.Q (GHORGS.AWG26.00Q)  
-**Location:** `/home/victorb/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/packages/ghorgs-core/`
+**Location:** `/home/<you>/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/packages/ghorgs-core/`
 
 ---
 
@@ -193,7 +193,7 @@ curl -sSL https://install.python-poetry.org | python3 -
 
 ```bash
 # Navigate to package directory
-cd /home/victorb/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/packages/ghorgs-core/
+cd /home/<you>/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/packages/ghorgs-core/
 
 # Tell Poetry to use Python 3.11+ (if needed)
 poetry env use python3.11

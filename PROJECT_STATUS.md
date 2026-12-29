@@ -322,7 +322,7 @@ async with storage:
 
 **Agent**: 0.1.Q (GHORGS.AWG26.01Q)  
 **Role**: Senior Backend Developer  
-**Workspace**: `/home/victorb/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/`  
+**Workspace**: `/home/<you>/ottosoft/departments/OrgManagement/squads/GHORGS/OF/DarienSirius/__/dev/`  
 **Status**: Phase 1 Complete ✅  
 **Date**: 2026-02-10
 
