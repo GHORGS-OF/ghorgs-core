@@ -29,7 +29,6 @@ hello--world → hello-world.  This is the correct interpretation given the docs
 from __future__ import annotations
 
 import re
-import string
 
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
 
@@ -76,10 +75,10 @@ def is_valid_github_name(name: str) -> bool:
     """
     Return True if *name* is already a valid GitHub org/user slug.
 
-    A valid slug is non-empty, contains only [a-z0-9-], does not start or end
+    A valid slug is 1-39 characters, contains only [a-z0-9-], does not start or end
     with a hyphen, and contains no consecutive hyphens.
     """
-    if not name:
+    if not name or len(name) > 39:
         return False
     if name != github_slug(name):
         return False
@@ -117,9 +116,6 @@ def expand_pattern(pattern: str) -> list[str]:
         return [pattern]
 
     # Build list of (placeholder, options) pairs
-    segments: list[list[str]] = []
-    remainder = pattern
-    _split_re = _BRACE_RE
 
     # Split the pattern into literal parts and range parts, in order
     parts: list[str | list[str]] = []

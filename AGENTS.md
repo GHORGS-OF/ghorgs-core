@@ -3,7 +3,7 @@
 **Package**: `ghorgs-core` v0.1.0 → v0.2.0
 **Language**: Python 3.11
 **Build tool**: Poetry
-**Location**: `OF/DarienSirius/__/dev/packages/ghorgs-core/` (local only on `OTTOBOT` WSL2)
+**Repository**: `GHORGS-OF/ghorgs-core`; historical development paths are not required checkout locations
 **Active milestone**: v0.2.0 — Name Radar
 
 ---
@@ -32,7 +32,7 @@ src/ghorgs_core/
 │   └── github_rest.py  ← GitHubRESTProvider (concrete) ← ACTIVE DEVELOPMENT
 ├── storage/        ← Persistence
 │   ├── base.py     ← Abstract Storage
-│   └── sqlite.py   ← SQLite (concrete, stub)
+│   └── sqlite.py   ← SQLite (CRUD implementation; filtering pending)
 └── server/         ← FastAPI app
     ├── app.py
     └── routes/orgs.py
@@ -46,9 +46,11 @@ src/ghorgs_core/
 
 - Single GraphQL POST to `https://api.github.com/graphql`
 - Uses `repositoryOwner(login:)` aliases — catches user accounts AND orgs (REST `/orgs/` misses users)
-- 1–50 names per call; null = available (`True`), any object = taken (`False`)
+- 1–50 names per call, normalized and validated; successful null = no owner found
+- GraphQL errors, missing aliases and malformed results raise RuntimeError
+- Lookup absence is not a guarantee of registration eligibility
 - Raises `ValueError` for empty list, >50 names, or missing token
-- Uses `bearer` auth header (GraphQL requirement; REST uses `token`)
+- Uses bearer auth for GraphQL and Bearer auth for REST
 - Separate `graphql_client` instance (not the REST base-URL-anchored `client`)
 - 5 new tests in `tests/test_github_rest.py` — all passing
 
@@ -63,7 +65,7 @@ src/ghorgs_core/
 | E3 | Results persistence (`--output results.json`, `--available-only`) | 🔲 backlog |
 | E4 | Rate-limit awareness (chunk >50 lists, expose `rateLimit.remaining`) | 🔲 backlog |
 
-**Push condition**: E2 complete, tests passing, branch `feature/name-radar` created.
+**Name Radar milestone delivery:** E2 remains pending. Bounded bug fixes and documentation corrections may ship on their own feature branches with verification.
 
 ---
 
@@ -73,8 +75,8 @@ src/ghorgs_core/
 cd OF/DarienSirius/__/dev/packages/ghorgs-core
 poetry run pytest tests/ -v
 
-# Expected: 5 new passing, ~8 previously passing
-# Known: 6 pre-existing failures (AsyncMock.json() mock issue in older tests — not our code)
+# HTTP response json()/raise_for_status() mocks are synchronous.
+# Consult current verification receipts rather than historical pass counts.
 ```
 
 ---
@@ -95,3 +97,8 @@ poetry run pytest tests/ -v
 | `fastapi` | ^0.109 | Server framework |
 | `pydantic` v2 | ^2.5 | Settings and models |
 | `pytest-asyncio` | ^0.23 | Async test runner |
+
+## Language versus package version
+
+Ghorginese language/design/specification 1.0 does not promote this package or its
+protocols to 1.0. Its 0.1.0 package and 0.2.0 milestone remain independent.

@@ -6,18 +6,24 @@
 
 Core library for GitHub organization name normalization and bulk availability checking.
 The canonical tool for querying whether a GitHub org/user name is available — with
-correct client-side slug normalization so you never get a false "available" from emoji
-or unicode inputs.
+client-side slug normalization and explicit failure on GraphQL errors.
+A successful null lookup means no owner was found; it does not guarantee registration eligibility.
+
+**Version boundary:** Ghorginese language/design/specification 1.0 is defined from
+the completed DarienSirius reference namespace. This package remains 0.1.0 with
+the 0.2.0 Name Radar milestone in progress. Tool versions are independent.
 
 ## Key Features
 
 - **`github_slug(name)`** — normalize any string to the slug GitHub actually stores.
-  `github_slug("🚄TRAIN🚄OF🚄")` → `"train-of"`. No false availablity from emoji.
+  `github_slug("🚄TRAIN🚄OF🚄")` → `"train-of"`. No false availability from emoji.
 - **`check_name_availability_bulk(names)`** — single GraphQL call checks up to 50 names.
   Normalization applied by default.
 - **`expand_pattern("{A..Z}-is-for")`** — brace-range expansion for batch name generation.
-- **`check-names.py` CLI** — bulk availability checker with `--expand`, `--show-slug`,
-  `--literal` flags. Integrates with `gh auth token` automatically.
+- **Lookup validation** — normalized slugs must be 1–39 characters. Invalid input,
+  GraphQL errors and incomplete results raise rather than report availability.
+- **CLI distribution** — `check-names.py` is not included in this package repository;
+  use the Python API here. Historical external CLI paths are not an installation contract.
 
 ## The Slug Problem
 
@@ -39,7 +45,7 @@ async with GitHubRESTProvider(token=token) as p:
     results = await p.check_name_availability_bulk(["train-of", "rocket-of"])
 
 # Pattern expansion
-expand_pattern("{A..Z}-is-for")  # → ["a-is-for", ..., "z-is-for"]
+expand_pattern("{A..Z}-is-for")  # → ["A-is-for", ..., "Z-is-for"]
 ```
 
 ## Overview
@@ -82,18 +88,11 @@ poetry install
 # Run tests
 poetry run pytest
 
-# Check name availability (slug-normalized by default)
-poetry run python path/to/check-names.py train rocket "🎸rock🎸"
-
-# Show what slugs your inputs normalize to (no API call)
-poetry run python path/to/check-names.py --show-slug "TRAIN-OF" "🚄TRAIN🚄"
-
-# Expand a range and check all
-poetry run python path/to/check-names.py --expand "{A..Z}-is-for"
+# Use the Python API example above for normalized bulk lookup.
 ```
 - ✅ `check_name_availability_bulk` — GraphQL bulk name availability (v0.2.0)
-- 🚧 Provider implementations (stubs)
-- 🚧 Storage implementations (stubs)
+- GitHub REST/GraphQL provider; error handling and deployment policy remain component work
+- SQLite CRUD storage; filtering remains unimplemented
 - ✅ Minimal FastAPI server
 
 For agent-specific context (conventions, active milestone, test status), see [`AGENTS.md`](./AGENTS.md).
